@@ -1,0 +1,24 @@
+ALGORITHM sentence_analysis
+VAR
+    ch         : CHARACTER
+    length     : INTEGER := 0
+    words      : INTEGER := 0
+    vowels     : INTEGER := 0
+BEGIN
+    Read(ch)
+    WHILE ch <> '.' DO
+        length := length + 1
+        IF ch IN ['a','e','i','o','u','A','E','I','O','U'] THEN
+            vowels := vowels + 1
+        END IF
+        IF ch = ' ' THEN
+            words := words + 1
+        END IF
+        Read(ch)
+    END WHILE
+    length := length + 1
+    words  := words + 1
+    Write(length)
+    Write(words)
+    Write(vowels)
+END
